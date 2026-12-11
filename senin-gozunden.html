@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Senin gözünden · Kadrajın Dışında — Almanya Gezi Günlüğü</title>
+  <meta name="description" content="Almanya gezisi fotoğraflarından birini seçerek kendi başlığın ve yorumunla yazdırılabilir kartpostal oluştur.">
+  <link rel="stylesheet" href="style.css">
+  <script src="kart.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Kadrajın Dışında</span>
+      </a>
+      <nav aria-label="Ana menü">
+        <a href="index.html">Ana sayfa</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="senin-gozunden.html" aria-current="page">Senin gözünden</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik" class="wrap">
+    <div class="page-intro">
+      <p class="eyebrow">Ziyaretçi Defteri · Dijital Kartpostal</p>
+      <h1>Senin <em>gözünden</em></h1>
+      <p class="lead">
+        Almanya rotasındaki dört duraktan birini seç. Kareye kendi başlığını ve sende bıraktığı izlenimi
+        ekleyerek kişisel bir gezi kartına dönüştür.
+      </p>
+    </div>
+
+    <div class="response-layout">
+      <form id="kart-formu">
+        <label for="kare">Gezi durağı (Fotoğraf)</label>
+        <select id="kare" name="kare">
+          <option value="01">Köln · Ren Üzerinde Katedral Silüeti</option>
+          <option value="02">Düsseldorf · Tekne Güvertesinden Kızıl Ufuk</option>
+          <option value="03">Bonn · Botanik Bahçesi'nde Üç Bank</option>
+          <option value="04">Bonn · Beethoven Meydanında Kış Panayırı</option>
+        </select>
+
+        <label for="baslik">Senin başlığın</label>
+        <input type="text" id="baslik" name="baslik" maxlength="70" required placeholder="Örn: Ren Kıyısında Akşamüstü">
+
+        <label for="isim">Adın veya imzan <span class="optional">(isteğe bağlı)</span></label>
+        <input type="text" id="isim" name="isim" maxlength="40" placeholder="Örn: Yusuf">
+
+        <label for="yorum">Kısa izlenimin <span class="optional">(isteğe bağlı)</span></label>
+        <textarea id="yorum" name="yorum" rows="4" maxlength="400" placeholder="Bu kareye baktığında kadrajın dışında ne hayal ediyorsun?"></textarea>
+
+        <p class="hint">
+          Kartpostalın yalnızca tarayıcında önizlenir; sunucuya veri gönderilmez. Saklamak için yazdırabilir veya PDF olarak kaydedebilirsin.
+        </p>
+        <div class="form-actions">
+          <button class="button" type="submit">Kartpostalı oluştur</button>
+          <button class="button button-ghost" type="reset">Temizle</button>
+        </div>
+        <noscript><p>Kart önizlemesi için tarayıcında JavaScript açık olmalı.</p></noscript>
+      </form>
+
+      <div>
+        <figure class="visitor-card" id="kart">
+          <div class="photo-frame" id="kart-cerceve">
+            <img
+              id="kart-gorseli"
+              src="fotograflar/kare-01.jpg"
+              width="826"
+              height="619"
+              alt="Köln · Ren Üzerinde Katedral Silüeti">
+          </div>
+          <figcaption>
+            <p class="eyebrow" id="kart-karesi">Köln · Ren Üzerinde Katedral Silüeti</p>
+            <h2 id="kart-basligi">Kartpostal önizlemesi</h2>
+            <p id="kart-yorumu" hidden></p>
+            <p class="card-author" id="kart-imza" hidden></p>
+          </figcaption>
+        </figure>
+        <p id="durum" role="status"></p>
+        <button class="text-link" id="yazdir" type="button" hidden>Kartpostalı yazdır / PDF kaydet</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <span>Kadrajın Dışında · Yusuf Uzun · Almanya Gezi Günlüğü</span>
+    <nav class="footer-links" aria-label="Alt menü">
+      <a href="index.html">Ana sayfa</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="senin-gozunden.html">Senin gözünden</a>
+    </nav>
+  </footer>
+</body>
+</html>
