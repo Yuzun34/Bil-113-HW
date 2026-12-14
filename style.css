@@ -20,6 +20,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -601,6 +605,56 @@ textarea {
   resize: vertical;
 }
 
+.upload-box {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  padding: 1rem 1.1rem;
+  background: var(--paper);
+  border: 1px dashed #b5ab99;
+  border-radius: 4px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.upload-box.is-active {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+}
+
+.upload-box label {
+  margin-top: 0.25rem;
+}
+
+.upload-box label:first-child {
+  margin-top: 0;
+}
+
+.upload-box .hint {
+  margin: 0;
+}
+
+input[type="file"] {
+  padding: 0.5rem;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent);
+  color: #ffffff;
+  font: 600 0.9rem var(--sans);
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
 .form-actions {
   display: flex;
   flex-wrap: wrap;
@@ -643,6 +697,49 @@ textarea {
   margin: 0.75rem 0 0.4rem;
   font-weight: 600;
   color: var(--accent-dark);
+}
+
+.saved-cards {
+  padding-block: 2.5rem 3.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.pano-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+
+.pano-head .eyebrow {
+  margin-bottom: 0.45rem;
+}
+
+.saved-card-comment {
+  white-space: pre-wrap;
+  color: var(--muted);
+  margin: 0.65rem 0 0;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.danger-link {
+  color: #8b2e1b;
+}
+
+.danger-link:hover {
+  color: #5e1b0d;
 }
 
 /* ==========================================================================
@@ -715,7 +812,8 @@ footer {
   .page-intro,
   form,
   #durum,
-  #yazdir {
+  #yazdir,
+  .saved-cards {
     display: none;
   }
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Senin gözünden · Kadrajın Dışında — Almanya Gezi Günlüğü</title>
-  <meta name="description" content="Almanya gezisi fotoğraflarından birini seçerek kendi başlığın ve yorumunla yazdırılabilir kartpostal oluştur.">
+  <meta name="description" content="Almanya gezisi fotoğraflarından birini seçerek veya kendi fotoğrafını yükleyerek kartpostal oluştur ve panoya ekle.">
   <link rel="stylesheet" href="style.css">
   <script src="kart.js" defer></script>
 </head>
@@ -30,38 +30,48 @@
       <p class="eyebrow">Ziyaretçi Defteri · Dijital Kartpostal</p>
       <h1>Senin <em>gözünden</em></h1>
       <p class="lead">
-        Almanya rotasındaki dört duraktan birini seç. Kareye kendi başlığını ve sende bıraktığı izlenimi
-        ekleyerek kişisel bir gezi kartına dönüştür.
+        Almanya rotasındaki dört duraktan birini seç ya da kendi çektiğin bir fotoğrafı yükle.
+        Başlığını ve izlenimini ekleyerek kişisel bir kartpostal oluşturup aşağıdaki panoya ekleyebilirsin.
       </p>
     </div>
 
     <div class="response-layout">
       <form id="kart-formu">
-        <label for="kare">Gezi durağı (Fotoğraf)</label>
+        <label for="kare">Fotoğraf kaynağı</label>
         <select id="kare" name="kare">
           <option value="01">Köln · Ren Üzerinde Katedral Silüeti</option>
           <option value="02">Düsseldorf · Tekne Güvertesinden Kızıl Ufuk</option>
           <option value="03">Bonn · Botanik Bahçesi'nde Üç Bank</option>
           <option value="04">Bonn · Beethoven Meydanında Kış Panayırı</option>
+          <option value="ozel">Kendi fotoğrafımı yükle</option>
         </select>
 
-        <label for="baslik">Senin başlığın</label>
+        <div class="upload-box" id="yukleme-alani">
+          <label for="ozel-gorsel">Kendi fotoğrafını seç <span class="optional">(JPG, PNG, WebP)</span></label>
+          <input type="file" id="ozel-gorsel" name="ozel-gorsel" accept="image/*">
+          <p class="hint" id="dosya-bilgisi">Dosya seçtiğinde kartpostal otomatik olarak senin fotoğrafına geçer.</p>
+
+          <label for="ozel-konum">Fotoğrafın çekildiği yer <span class="optional">(isteğe bağlı)</span></label>
+          <input type="text" id="ozel-konum" name="ozel-konum" maxlength="55" placeholder="Örn: Münih · Marienplatz">
+        </div>
+
+        <label for="baslik">Kartpostal başlığı</label>
         <input type="text" id="baslik" name="baslik" maxlength="70" required placeholder="Örn: Ren Kıyısında Akşamüstü">
 
         <label for="isim">Adın veya imzan <span class="optional">(isteğe bağlı)</span></label>
         <input type="text" id="isim" name="isim" maxlength="40" placeholder="Örn: Yusuf">
 
         <label for="yorum">Kısa izlenimin <span class="optional">(isteğe bağlı)</span></label>
-        <textarea id="yorum" name="yorum" rows="4" maxlength="400" placeholder="Bu kareye baktığında kadrajın dışında ne hayal ediyorsun?"></textarea>
+        <textarea id="yorum" name="yorum" rows="4" maxlength="400" placeholder="Bu kare çekilirken kadrajın dışında neler vardı?"></textarea>
 
         <p class="hint">
-          Kartpostalın yalnızca tarayıcında önizlenir; sunucuya veri gönderilmez. Saklamak için yazdırabilir veya PDF olarak kaydedebilirsin.
+          Eklediğin kartpostallar yalnızca senin tarayıcında saklanır; sunucuya gönderilmez. Dilediğin kartı yazdırabilir veya PDF yapabilirsin.
         </p>
         <div class="form-actions">
-          <button class="button" type="submit">Kartpostalı oluştur</button>
+          <button class="button" type="submit">Kartpostalı oluştur ve ekle</button>
           <button class="button button-ghost" type="reset">Temizle</button>
         </div>
-        <noscript><p>Kart önizlemesi için tarayıcında JavaScript açık olmalı.</p></noscript>
+        <noscript><p>Kartpostal oluşturmak ve fotoğraf yüklemek için tarayıcında JavaScript açık olmalı.</p></noscript>
       </form>
 
       <div>
@@ -82,9 +92,23 @@
           </figcaption>
         </figure>
         <p id="durum" role="status"></p>
-        <button class="text-link" id="yazdir" type="button" hidden>Kartpostalı yazdır / PDF kaydet</button>
+        <button class="text-link" id="yazdir" type="button" hidden>Seçili kartpostalı yazdır / PDF kaydet</button>
       </div>
     </div>
+
+    <section class="saved-cards" id="kart-panosu-bolumu" aria-labelledby="pano-baslik">
+      <div class="pano-head">
+        <div>
+          <p class="eyebrow">Ziyaretçi Koleksiyonu</p>
+          <h2 id="pano-baslik">Eklenen Kartpostallar</h2>
+        </div>
+        <button class="text-link" id="panoyu-temizle" type="button" hidden>Tüm panoyu temizle</button>
+      </div>
+      <p class="state" id="pano-bos">
+        Henüz panoya eklenmiş bir kartpostal yok. Galeri karelerinden biriyle ya da kendi fotoğrafını yükleyerek ilk kartpostalı ekleyebilirsin.
+      </p>
+      <div class="entries" id="kart-panosu" hidden></div>
+    </section>
   </main>
 
   <footer class="wrap">

@@ -15,9 +15,9 @@ Bir gezi fotoğrafı çoğu zaman yalnızca tek bir anı gösterir; oysa o karen
 kadrajin-disinda/
 ├── index.html            # Ana sayfa: kapak karesi, üç şehirlik rota özeti ve seçki bağlantıları
 ├── galeri.html           # Galeri: iki tematik bölümde dört gezi fotoğrafı ve açılır çekim notları
-├── senin-gozunden.html   # Ziyaretçi defteri: seçilen kareyle kişisel kartpostal oluşturma formu
+├── senin-gozunden.html   # Ziyaretçi defteri: galeri karesi veya kendi fotoğrafınla kartpostal ekleme sayfası
 ├── style.css             # Ortak tasarım, paspartu fotoğraf çerçeveleri, mobil ve yazdırma stilleri
-├── kart.js               # Tarayıcı içinde etkileşimli kartpostal önizleme ve yazdırma betiği
+├── kart.js               # Görsel yükleme, canlı kartpostal oluşturma, panoya kaydetme ve yazdırma betiği
 ├── fotograflar/
 │   ├── kare-01.jpg       # Köln · Ren Üzerinde Katedral Silüeti (Kapak)
 │   ├── kare-02.jpg       # Düsseldorf · Tekne Güvertesinden Kızıl Ufuk
@@ -30,7 +30,7 @@ kadrajin-disinda/
 
 - **HTML5:** Semantik sayfa yapısı (`header`, `nav`, `main`, `section`, `article`, `aside`, `figure`, `figcaption`, `details`/`summary`, `table`, `ul`/`li`, `form`, `footer`) ve erişilebilir görsel açıklamaları (`alt`).
 - **CSS3:** Özel renk değişkenleri (`:root`), `CSS Grid` ve `Flexbox` sayfa düzeni, farklı en-boy oranındaki (yatay ve dikey) fotoğrafları kırpmadan sergileyen paspartu çerçeveler (`aspect-ratio`, `object-fit: contain`), mobil uyumluluk (`@media`) ve kartpostal yazdırma görünümü (`@media print`).
-- **JavaScript (`kart.js`):** Galeriden gelen `?kare=` parametresine göre fotoğraf seçimi, canlı kartpostal oluşturma ve tarayıcı üzerinden yazdırma / PDF kaydetme desteği.
+- **JavaScript (`kart.js`):** Galeriden gelen `?kare=` parametresine göre fotoğraf seçimi, kullanıcının kendi fotoğrafını yükleyip (`FileReader` & `<canvas>`) en-boy oranına göre çerçeveleme, oluşturulan kartpostalları sayfadaki panoya ekleme (`localStorage`) ve yazdırma / PDF kaydetme desteği.
 
 ## Çalıştırma
 
